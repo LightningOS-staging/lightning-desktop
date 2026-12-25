@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package a placeholder
+        shell: bash
+        run: |
+          mkdir -p dist
+          echo "Lightning Desktop for Windows, placeholder build" > dist/lightning-desktop-windows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightning-desktop-windows
+          path: dist/
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package a placeholder
+        run: |
+          mkdir -p dist
+          echo "Lightning Desktop for macOS, placeholder build" > dist/lightning-desktop-macos.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightning-desktop-macos
+          path: dist/
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package a placeholder
+        run: |
+          mkdir -p dist
+          echo "Lightning Desktop for Linux, placeholder build" > dist/lightning-desktop-linux.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightning-desktop-linux
+          path: dist/
